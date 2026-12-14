@@ -88,6 +88,7 @@ export default async function Page() {
   const {data:{user}}=await (await createClient()).auth.getUser();
   const exit=<form action={leave} className="bg-slate-950 text-white text-right px-6 py-2"><button type="submit">Cerrar sesión</button></form>;
   if (!user) return <main className="min-h-screen grid place-items-center bg-slate-100 p-5"><section className="max-w-md w-full rounded-2xl p-8 bg-white shadow-sm"><h1 className="text-2xl font-bold">ClubSmart · Equipo interno</h1><p className="my-4">Ingresá con tu cuenta autorizada.</p><LoginForm internal/></section></main>;
+  await createAdminClient().rpc("staff_first_access",{operation:"accept",account_id:user.id});
   const active=await status();
   if (!active) return <>{exit}<main className="p-8">Acceso interno no disponible para esta sesión.</main></>;
   const month = new Intl.DateTimeFormat("sv-SE", {
