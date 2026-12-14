@@ -26,7 +26,7 @@ export default async function LoginPage() {
   return (
     <main className="grid min-h-screen bg-slate-50 lg:grid-cols-2">
       <section className="flex items-center justify-center px-6 py-12">
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-9">
           <Link
             href="/"
             className="text-sm font-semibold text-blue-700"
@@ -34,7 +34,7 @@ export default async function LoginPage() {
             ← Volver a ClubSmart
           </Link>
 
-          <div className="mt-10">
+          <div className="mt-6">
             <Image
               src="/logorendersmartok.png"
               alt="RenderSmart"

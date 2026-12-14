@@ -47,5 +47,6 @@ export async function login(
     };
   }
 
+  if (formData.get("internal")==="yes" && process.env.CLUBSMART_INTERNAL_PANEL_ENABLED==="true") redirect("/interno");
   redirect("/panel");
 }

@@ -1,3 +1,4 @@
+import BrandWordmark from "@/components/BrandWordmark";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -238,16 +239,16 @@ export default async function ClubPage({
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <header className="club-header">
+        <div className="mx-auto flex flex-wrap gap-2 max-w-6xl items-center justify-between px-6 py-5">
           <Link
             href="/"
-            className="font-semibold text-slate-700"
+            className="font-semibold text-white"
           >
-            ClubSmart
+            <BrandWordmark />
           </Link>
 
-          <nav className="flex items-center gap-5 text-sm font-medium">
+          <nav className="flex items-center gap-1 text-sm font-medium">
             <a
               href="#actividades"
               className="hover:text-blue-700"
@@ -281,7 +282,7 @@ export default async function ClubPage({
               className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white text-3xl font-bold shadow-lg"
               style={{
                 color:
-                  club.primary_color ?? "#2563EB",
+                  club.primary_color ?? "#0E655B",
               }}
             >
               {club.logo_url ? (
@@ -463,7 +464,7 @@ export default async function ClubPage({
                         style={{
                           background: `linear-gradient(135deg, ${
                             club.primary_color ??
-                            "#2563EB"
+                            "#0E655B"
                           }, ${
                             club.secondary_color ??
                             "#0F172A"

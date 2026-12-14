@@ -1,0 +1,114 @@
+.csdesk{background:#f1f5f5;color:#12363b;font:14px/1.45 system-ui,sans-serif;min-height:100vh;padding-bottom:45px;--green:#006b5d;--line:#dbe6e5}
+.csdesk *{box-sizing:border-box}
+.csdesk :is(h1,h2,p){margin:0}
+.csdesk h1{font-size:clamp(24px,3vw,33px);letter-spacing:-1.1px}
+.csdesk h2{font-size:17px;letter-spacing:-.4px}
+.csdesk small{font-size:12px;color:#526d71}
+.csdesk header,.csdesk .line,.csdesk .stat,.csdesk .rank button{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.csdesk header{padding:15px 5%;background:#092f37;color:white}
+.csdesk header strong{font-size:23px;letter-spacing:-1px}
+.csdesk header span,.csdesk header small{color:#99ebc2}
+.csdesk header small,.csdesk .line small{font-weight:700;font-size:11px;letter-spacing:1.3px}
+.csdesk :is(button,input,select){color:inherit;background:white;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 14px;max-width:100%}
+.csdesk button{cursor:pointer;font-weight:600}
+.csdesk nav button{background:none;border:none;color:#d2e7e5}
+.csdesk nav button[aria-pressed=true]{background:#215158;color:white}
+.csdesk main{width:91%;max-width:1310px;margin:28px auto}
+.csdesk .cards,.csdesk .grid,.csdesk .ops,.csdesk .details{display:grid;gap:14px;grid-template-columns:repeat(5,1fr)}
+.csdesk .cards,.csdesk .grid,.csdesk main>section,.csdesk .line,.csdesk article{margin-bottom:18px}
+.csdesk section,.csdesk .cards button,.csdesk article{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;min-width:0;text-align:left}
+.csdesk .cards button{padding:19px 16px;font-size:13px}
+.csdesk .cards b,.csdesk .ops b,.csdesk .details b{display:block;font-size:clamp(18px,1.8vw,27px);letter-spacing:-.7px;margin:7px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.csdesk .cards button:first-child{background:#07574e;color:white}
+.csdesk .cards button:first-child small{color:#bef6d4}
+.csdesk .cards button:last-child b{color:#b54a2f}
+.csdesk .grid{grid-template-columns:1.3fr 1fr 1fr}
+.csdesk .stat,.csdesk .rank button{width:100%;border-radius:0;border:none;border-bottom:1px solid #edf1f1;padding:15px 0;font-weight:500}
+.csdesk .stat b,.csdesk .rank b{color:var(--green);font-size:17px}
+.csdesk .chart{display:flex;gap:3%;align-items:flex-end;height:167px;margin:4px 0}
+.csdesk .chart button{width:14%;padding:0;border:0;font-size:12px;color:#577374}
+.csdesk .chart i{display:block;background:#088074;margin:auto;width:78%;border-radius:5px 5px 0 0}
+.csdesk .chart i+i{background:#98d9ac;border-radius:0;margin-bottom:6px}
+.csdesk .chart button span{display:block;margin-top:5px}.csdesk .grid small span{color:#44805d}
+.csdesk .ops{grid-template-columns:repeat(4,1fr);margin:12px 0}
+.csdesk .ops button,.csdesk article{background:#f0f8f6;text-align:left;border:0}
+.csdesk .pair{grid-template-columns:1fr 1fr}
+.csdesk .rank{max-height:246px;overflow:auto}
+.csdesk .rank button{position:relative}
+.csdesk .rank i{height:3px;background:#65c9a0;position:absolute;bottom:0}
+.csdesk .line input[placeholder]{flex:1;min-width:200px}
+.csdesk p{margin:12px 0}
+.csdesk .list button{display:grid;grid-template-columns:2fr 1.6fr 1fr 1fr;text-align:left;width:100%;gap:12px;border:0;border-top:1px solid var(--line);border-radius:0;padding:17px 6px;overflow-wrap:anywhere}
+.csdesk .list b{text-align:right;color:var(--green)}
+.csdesk button:hover{background:#d8f3e5;color:#103c36}
+.csdesk article{overflow-wrap:anywhere}
+.csdesk article button{margin-top:8px}
+.csdesk .details b{font-size:17px}
+@media(max-width:950px){.csdesk .grid,.csdesk .cards,.csdesk .details,.csdesk .ops{grid-template-columns:1fr 1fr}.csdesk .grid section:first-child{grid-column:1/-1}.csdesk header nav{order:3;width:100%}.csdesk .list button{grid-template-columns:1fr 1fr}.csdesk .list span:last-of-type{font-size:12px}}
+@media(max-width:650px){.csdesk .grid{grid-template-columns:1fr}.csdesk .cards,.csdesk .ops{gap:7px}.csdesk .cards button,.csdesk .ops button{padding:12px;font-size:12px}.csdesk header small{font-size:9px}.csdesk nav button{padding:9px 6px;font-size:12px}.csdesk section{padding:14px}.csdesk .cards button:first-child{grid-column:1/-1}.csdesk .cards button:first-child b{font-size:25px}}
+.csdesk .ledger .ops>div{border:1px solid var(--line);background:white;padding:16px;border-radius:15px}
+.csdesk .ledger .ops>div:first-child,.csdesk .ledger form button{background:#07574e;color:white}
+.csdesk .entry{display:grid;grid-template-columns:2fr 1.5fr 1fr 1fr;width:100%;text-align:left;gap:10px;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 6px;font-size:15px;overflow-wrap:anywhere}
+.csdesk .entry small{display:block;font-weight:400;margin-top:4px}
+.csdesk .entry span:last-child{text-align:right;color:#006859}
+.csdesk .entry .over{color:#ab4321}
+.csdesk .ledger form{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:16px 0}
+.csdesk .ledger label{display:block;max-width:100%}
+.csdesk .ledger input:not([type=checkbox]){display:block;margin-top:4px}
+.csdesk .ledger article{margin-top:16px}
+.csdesk [role=status]{padding:12px;background:#e3f5ed}
+@media(max-width:750px){.csdesk .entry{grid-template-columns:1fr 1fr}.csdesk .entry span:nth-child(2){text-align:right}.csdesk nav{display:flex;flex-wrap:wrap}.csdesk .ledger .ops>div{padding:9px}.csdesk .ledger .ops b{font-size:16px}}
+.csdesk .notices fieldset{border:0;padding:0;min-width:0;margin:0}
+.csdesk .notices label,.csdesk .notices small{display:block;margin:12px 0;font-weight:600}
+.csdesk .notices :is(input,select,textarea){display:block;width:100%;margin-top:4px;border:1px solid #ccdbda;border-radius:9px;padding:10px;font:inherit;color:#183637;background:white}
+.csdesk .notices .ops div{background:white;border-radius:16px;padding:18px}
+.csdesk .notices .ops div:first-child,.csdesk .notices button{background:#07574e;color:white}
+.csdesk .notices button:disabled{opacity:.5}
+.csdesk .notices section{margin-bottom:12px;overflow-wrap:anywhere}
+.csdesk .notices details{border-top:1px solid #d7e5e3;padding:16px 0;cursor:pointer}
+.csdesk .notices p{white-space:pre-wrap}
+.csdesk .notices .grid>div{min-width:0}
+.csdesk .insights .ops>div{padding:17px;background:white;border-radius:15px;border:1px solid var(--line)}
+.csdesk .insights .ops>div:first-child{background:#07574e;color:white}
+.csdesk .insights .ops>div:first-child small{color:#b9f1da}
+.csdesk .insights section{margin-bottom:16px}
+.csdesk .insights .grid{margin-bottom:0}
+.csdesk .insights .hours,.csdesk .insights .trend{display:grid;grid-template-columns:repeat(24,1fr);align-items:end;gap:5px;margin:18px 0;font-size:12px;text-align:center;color:#466266}
+.csdesk .insights .trend{grid-template-columns:repeat(6,1fr);gap:4%}
+.csdesk .insights i{display:block;border-radius:5px 5px 0 0;margin:6px 0;background:#83d0b5}
+.csdesk .insights .trend div:last-child i{background:#087064}
+.csdesk .insights .bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;position:relative;padding:16px 0;border-bottom:1px solid var(--line)}
+.csdesk .insights .bar i{position:absolute;bottom:0;left:0;height:4px;margin:0}
+.csdesk .insights .signal{background:#e4f5ec;border-radius:10px;padding:13px}
+.csdesk .insights .grid>div{min-width:0}
+@media(max-width:760px){.csdesk .insights .hours{grid-template-columns:repeat(12,1fr)}.csdesk .insights .ops>div{padding:12px}.csdesk .insights .trend{gap:2%}}
+.csdesk .insights .rank{max-height:275px}
+.csdesk .staff .ops>div{padding:16px;background:white;border-radius:15px}
+.csdesk .staff .ops>div:first-child,.csdesk .staff button[aria-pressed=true],.csdesk .staff .primary{background:#07574e;color:white}
+.csdesk .staff button{margin:3px 3px 3px 0}
+.csdesk .staff button:disabled{opacity:.5;cursor:default}
+.csdesk .staff :is(input,select){display:block;width:100%;margin:6px 0 14px}
+.csdesk .staff fieldset{padding:0;border:none;min-width:0}
+.csdesk .staff :is(.permission,.person){display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;width:100%;gap:8px;padding:14px 8px;border:0;border-top:1px solid var(--line);border-radius:0;text-align:left}
+.csdesk .staff .person[aria-current=true]{background:#e5f7ef}
+.csdesk .staff .person small{display:block;margin-top:5px}
+.csdesk .staff .person b{color:#006451;font-size:12px}
+.csdesk .staff :is(section,details){overflow-wrap:anywhere}
+.csdesk .staff details{border-top:1px solid var(--line);padding:16px 0}
+.csdesk .staff summary{cursor:pointer}
+.csdesk .staff article{margin-top:12px}
+.csdesk header nav{flex-wrap:wrap;display:flex}
+.csdesk header nav button{padding:9px}
+.csdesk .rates fieldset{padding:0;border:none;min-width:0}
+.csdesk .rates label,.csdesk .rates small{display:block;margin:10px 0}
+.csdesk .rates input,.csdesk .rates select{display:block;width:100%;margin-top:6px;min-width:0}
+.csdesk .rates .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.csdesk .rates .history{max-height:490px;overflow:auto}
+.csdesk .rates details{border-bottom:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}
+.csdesk .rates summary{cursor:pointer}
+.csdesk .rates button{margin:3px}
+.csdesk .rates button:disabled{opacity:.45}
+.csdesk .rates .forecast,.csdesk .rates .mainBtn{background:#06594d;color:white}
+.csdesk .rates .forecast h2{font-size:27px;margin:7px 0}
+.csdesk .rates .forecast{margin:17px 0}
+@media(max-width:420px){.csdesk .rates .duo{grid-template-columns:1fr}}

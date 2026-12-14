@@ -1,3 +1,4 @@
+import { Agenda } from "./agenda";
 import Link from "next/link";
 import {
   redirect,
@@ -24,6 +25,7 @@ import {
 import {
   canManageReservations,
   canViewReservations,
+  canViewPayments,
 } from "@/lib/auth/permissions";
 
 export const dynamic =
@@ -39,6 +41,7 @@ type PageProps = {
 };
 
 type Reservation = {
+  space_id: string;
   id: string;
 
   reservation_code: string;
@@ -525,6 +528,7 @@ export default async function ReservationsPage({
 
   const {
     data,
+    count: reservationCount,
     error,
   } = await supabase
     .from(
@@ -532,6 +536,7 @@ export default async function ReservationsPage({
     )
     .select(`
       id,
+      space_id,
       reservation_code,
       reservation_date,
       reservation_end_date,
@@ -553,7 +558,7 @@ export default async function ReservationsPage({
         id,
         name
       )
-    `)
+    `, { count: "exact" })
     .eq(
       "organization_id",
       context.organizationId,
@@ -588,6 +593,17 @@ export default async function ReservationsPage({
       `No fue posible cargar las reservas: ${error.message}`,
     );
   }
+
+  const scope = { organization_id: context.organizationId, club_id: context.clubId };
+  const agenda = view === "dia" ? await Promise.all([
+    supabase.from("club_spaces").select("id,name,minimum_reservation_minutes,slot_interval_minutes",{count:"exact"})
+      .match(scope).eq("active",true).order("name"),
+    supabase.from("space_availability").select("space_id,day_of_week,start_time,end_time,ends_next_day",{count:"exact"})
+      .match(scope).eq("active",true),
+    supabase.from("space_reservations").select("space_id,reservation_date,reservation_end_date,start_time,end_time,status",{count:"exact"})
+      .match(scope).eq("reservation_date",addDays(selectedDate,1)).in("status",["pending","confirmed"])
+  ]) : null;
+  const complete = agenda && reservationCount === data?.length && agenda.every(q=>!q.error && q.data && q.count===q.data.length);
 
   const reservations =
     (data ??
@@ -836,6 +852,11 @@ export default async function ReservationsPage({
         />
       </section>
 
+      {agenda && (complete ?
+        <Agenda date={selectedDate} spaces={agenda[0].data ?? []} hours={agenda[1].data ?? []}
+          bookings={[...reservations,...(agenda[2].data ?? []).map(r=>({...r,id:"",customer_name:"",amount:0,deposit_amount:0,paid_amount:0}))]}
+          manage={canManage} financial={canViewPayments(context.role,context.financialPermissions)} now={new Date().getTime()}/>
+        : <p role="status">No pudimos verificar los horarios libres. Actualizá la agenda.</p>)}
       {view === "dia" ? (
         <DailyView
           reservations={

@@ -40,6 +40,7 @@ export const dynamic =
 type PageProps = {
   searchParams: Promise<{
     espacio?: string;
+    hora?: string;
     fecha?: string;
     error?: string;
     success?: string;
@@ -637,6 +638,8 @@ export default async function NewReservationPage({
 
       <div className="mt-6">
         <ReservationForm
+          key={selectedSpace.id+selectedDate+(parameters.hora ?? "")}
+          requestedTime={requestedSpaceId === selectedSpace.id && parameters.fecha===selectedDate && typeof parameters.hora==="string" ? parameters.hora : undefined}
           action={
             createManualReservation
           }

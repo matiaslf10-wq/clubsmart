@@ -11,7 +11,7 @@ const initialState: LoginState = {
   error: null,
 };
 
-export function LoginForm() {
+export function LoginForm({internal=false}:{internal?:boolean}={}) {
   const [state, formAction, pending] =
     useActionState(login, initialState);
 
@@ -20,6 +20,7 @@ export function LoginForm() {
 
   return (
     <form action={formAction} className="space-y-6">
+      {internal && <input type="hidden" name="internal" value="yes" />}
       <div>
         <label
           htmlFor="email"

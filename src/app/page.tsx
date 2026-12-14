@@ -96,27 +96,27 @@ const integrations = [
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-white text-slate-900">
-      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <header className="sticky top-0 z-50 club-header">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <Link href="/" className="flex items-center gap-3">
             <Image
               src="/logorendersmartok.png"
               alt="RenderSmart"
               width={48}
               height={48}
-              className="h-12 w-12 shrink-0 object-contain"
+              className="h-11 w-11 shrink-0 rounded-xl bg-white object-contain p-1"
               priority
             />
 
             <div>
               <p className="leading-none"><BrandWordmark /></p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-slate-300">
                 Tecnología para clubes
               </p>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
+          <nav className="hidden items-center gap-1 text-sm font-medium xl:flex">
             <a href="#funcionalidades" className="hover:text-blue-700">
               Funcionalidades
             </a>
@@ -134,10 +134,10 @@ export default function HomePage() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Link
               href={`/clubes/${demoClubSlug}`}
-              className="hidden rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold transition hover:bg-slate-100 sm:inline-flex"
+              className="hidden rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold transition hover:bg-blue-700 sm:inline-flex"
             >
               Ver demo
             </Link>
@@ -151,7 +151,7 @@ export default function HomePage() {
 
             <Link
   href="/login"
-  className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700"
+  className="rounded-lg bg-lime-action px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-blue-300"
 >
   Ingresar
 </Link>
@@ -161,7 +161,7 @@ export default function HomePage() {
 
       <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-br from-white via-blue-50/60 to-white">
         <div className="absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-blue-200/40 blur-3xl" />
-        <div className="absolute -left-48 bottom-0 h-96 w-96 rounded-full bg-cyan-100/60 blur-3xl" />
+        <div className="absolute -left-48 bottom-0 h-96 w-96 rounded-full bg-blue-100/60 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:py-24">
           <div className="relative z-10">

@@ -25,6 +25,7 @@ type ReservationFormProps = {
   ) => void | Promise<void>;
 
   spaceId: string;
+  requestedTime?: string;
   selectedDate: string;
 
   slots:
@@ -56,6 +57,7 @@ function formatMoney(
 export function ReservationForm({
   action,
   spaceId,
+  requestedTime,
   selectedDate,
   slots,
   members,
@@ -118,6 +120,8 @@ export function ReservationForm({
           Turno
         </h2>
 
+        {requestedTime && slots.length>0 && !slots.some(s=>s.start_time.slice(0,5)===requestedTime) &&
+          <p role="status">El turno elegido ya no está disponible. Seleccioná otro horario.</p>}
         {slots.length === 0 ? (
           <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-5 text-amber-900">
             No quedan turnos disponibles para
@@ -136,6 +140,7 @@ export function ReservationForm({
                   <input
                     type="radio"
                     name="slot"
+                    defaultChecked={slot.start_time.slice(0,5)===requestedTime}
                     value={
                       slot.key
                     }

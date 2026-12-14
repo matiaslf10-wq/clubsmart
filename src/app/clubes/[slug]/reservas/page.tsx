@@ -245,11 +245,11 @@ export default async function PublicReservationsPage({
 
   return (
     <main className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
+      <header className="club-header">
         <div className="mx-auto max-w-6xl px-6 py-5">
           <Link
             href={`/clubes/${slug}`}
-            className="text-sm font-semibold text-blue-700"
+            className="text-sm font-semibold text-blue-300"
           >
             ← Volver al club
           </Link>

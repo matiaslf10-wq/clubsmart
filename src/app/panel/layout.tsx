@@ -1,3 +1,4 @@
+import BrandWordmark from "@/components/BrandWordmark";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -95,13 +96,13 @@ export default async function PanelLayout({
 
   return (
     <main className="min-h-screen bg-slate-100 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
+      <header className="club-header">
         <div className="mx-auto max-w-7xl px-6 py-4">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <Link href="/panel" className="group">
               <div className="flex items-center gap-3">
-                <p className="font-bold text-slate-900 transition group-hover:text-blue-700">
-                  ClubSmart
+                <p className="font-bold text-white">
+                  <BrandWordmark />
                 </p>
 
                 <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
@@ -109,10 +110,11 @@ export default async function PanelLayout({
                 </span>
               </div>
 
-              <p className="mt-1 text-xs text-slate-500">{context.clubName}</p>
+              <p className="mt-1 text-xs text-slate-300">{context.clubName}</p>
             </Link>
 
-            <nav className="flex flex-wrap items-center gap-x-4 gap-y-3">
+            <nav className="flex flex-wrap items-center gap-1">
+              {process.env.CLUBSMART_INTERNAL_PANEL_ENABLED==="true" && ["owner","admin"].includes(context.role) && <Link href="/panel/avisos" className="text-sm font-medium">Avisos ClubSmart</Link>}
               <Link
                 href="/panel"
                 className="text-sm font-medium text-slate-600 transition hover:text-blue-700"
@@ -242,7 +244,7 @@ export default async function PanelLayout({
               <form action={logout}>
                 <button
                   type="submit"
-                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold transition hover:bg-slate-100"
+                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold transition hover:bg-blue-700"
                 >
                   Cerrar sesión
                 </button>
