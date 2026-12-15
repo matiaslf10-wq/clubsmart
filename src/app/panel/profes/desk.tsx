@@ -1,4 +1,5 @@
 "use client";
+import {Chat} from "./chat";
 import {OfferBadge} from "./offers-link";
 import {useState} from "react";
 type CV=Record<string,string>;
@@ -7,7 +8,7 @@ type Data={
  club:Point&{id:string;name:string};zones:(Point&{zone:string})[];
  profiles:{id:string;cv:CV;saved:boolean}[];
  jobs:{id:string;sport:string;schedule:string;details:string}[];
- contacts:{id:string;stage:string;cv:CV|null;contact:string|null;sport:string|null;reply:string;message:string}[];
+ contacts:{id:string;unread:number;stage:string;cv:CV|null;contact:string|null;sport:string|null;reply:string;message:string}[];
 };
 function distance(a:Point,b?:Point){
  if(!b||a.lat==null||a.lon==null||b.lat==null||b.lon==null)return Infinity;
@@ -25,7 +26,7 @@ function Resume({cv}:{cv:CV}){
  <details><summary>Ver CV</summary>
  {Object.entries({bio:"Presentación",experience:"Experiencia",training:"Formación",certificates:"Certificaciones",references:"Referencias"}).map(([k,v])=>cv[k]?<p key={k}><strong>{v}</strong> · {cv[k]}</p>:null)}</details></>;
 }
-export function Desk({initial,run}:{initial:Data;run:(club:string,op:string,payload:Record<string,string>)=>Promise<Data|null>}){
+export function Desk({initial,run,send}:{send:Parameters<typeof Chat>[0]["send"];initial:Data;run:(club:string,op:string,payload:Record<string,string>)=>Promise<Data|null>}){
  const unseen=(data:Data)=>data.contacts.filter(t=>t.stage==="Enviada").length;
  const [d,set]=useState(initial),[tab,view]=useState(unseen(initial)?"Ofrecimientos":"Buscar profes"),[q,filter]=useState(""),[time,prefer]=useState(""),[saved,only]=useState(false);
  const [msg,note]=useState(""),[busy,lock]=useState(false);
@@ -75,6 +76,7 @@ export function Desk({initial,run}:{initial:Data;run:(club:string,op:string,payl
  {[...active].sort((a,b)=>Number(b.stage==="Enviada")-Number(a.stage==="Enviada")).map(t=><article key={t.id}><small>{t.sport??"Contacto directo"} · {t.stage==="Enviada"?<strong className="text-red-700">Sin ver</strong>:t.stage==="Vista"?"Visto":t.stage}</small>
  {t.cv&&<Resume cv={t.cv}/>} {t.contact&&<p>Contacto autorizado · {t.contact}</p>}
  {t.message&&<p>{t.message}</p>}{t.reply&&<p>Respuesta del club · {t.reply}</p>}
+ {t.stage!=="Invitación"&&<Chat send={send} club={d.club.id} id={t.id} unread={t.unread} closed={t.stage==="Cerrada"}/>}
  {t.stage==="Enviada"&&<button disabled={busy} onClick={()=>act("reply",{id:t.id,stage:"Vista"})}>Marcar como visto</button>}
  {["Enviada","Vista","En conversación"].includes(t.stage)&&<form onSubmit={e=>{
  e.preventDefault();const f=new FormData(e.currentTarget);void act("reply",{id:t.id,stage:String(f.get("stage")),reply:String(f.get("reply"))},e.currentTarget);}}>

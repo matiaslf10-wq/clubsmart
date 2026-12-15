@@ -72,7 +72,7 @@ async function discover(request: Request) {
       if (mode === "activities") {
         const activities = await db
           .from("activities")
-          .select("name,category", { count: "exact" })
+          .select("id,name,category", { count: "exact" })
           .eq("club_id", c.id)
           .eq("organization_id", c.organization_id)
           .eq("active", true)
@@ -80,7 +80,7 @@ async function discover(request: Request) {
         if (!activities.data || activities.count !== activities.data.length)
           throw new Error();
         for (const a of activities.data)
-          results.push({ ...base, title: a.name, category: a.category });
+          results.push({ ...base, activityId:a.id, title: a.name, category: a.category });
         continue;
       }
       const spaces = await db
