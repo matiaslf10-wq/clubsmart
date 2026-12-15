@@ -1,3 +1,4 @@
+import { OffersLink } from "./profes/offers-link";
 import { UnreadNoticesLink } from "./avisos/unread-link";
 import { canManageReservations } from "@/lib/auth/permissions";
 import BrandWordmark from "@/components/BrandWordmark";
@@ -142,7 +143,7 @@ export default async function PanelLayout({
               ) : null}
 
               {process.env.CLUBSMART_INTERNAL_PANEL_ENABLED==="true" && ["owner","admin"].includes(context.role) && <UnreadNoticesLink clubId={context.clubId} />}
-              {context.commercialAccessEnabled && ["owner","admin"].includes(context.role) && <Link href="/panel/profes" className="text-sm font-medium text-slate-600">Profes</Link>}
+              {context.commercialAccessEnabled && ["owner","admin"].includes(context.role) && <OffersLink key={context.clubId} clubId={context.clubId} />}
               {showReservations && canManageReservations(context.role) && <Link href="/panel/ofertas" className="text-sm font-medium text-slate-600">Ofertas</Link>}
               {showReservations ? <PendingReservationsLink /> : null}
 

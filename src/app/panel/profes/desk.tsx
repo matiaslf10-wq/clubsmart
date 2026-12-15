@@ -1,4 +1,5 @@
 "use client";
+import {OfferBadge} from "./offers-link";
 import {useState} from "react";
 type CV=Record<string,string>;
 type Point={lat:number|null;lon:number|null};
@@ -25,12 +26,15 @@ function Resume({cv}:{cv:CV}){
  {Object.entries({bio:"Presentación",experience:"Experiencia",training:"Formación",certificates:"Certificaciones",references:"Referencias"}).map(([k,v])=>cv[k]?<p key={k}><strong>{v}</strong> · {cv[k]}</p>:null)}</details></>;
 }
 export function Desk({initial,run}:{initial:Data;run:(club:string,op:string,payload:Record<string,string>)=>Promise<Data|null>}){
- const [d,set]=useState(initial),[tab,view]=useState("Buscar profes"),[q,filter]=useState(""),[time,prefer]=useState(""),[saved,only]=useState(false);
+ const unseen=(data:Data)=>data.contacts.filter(t=>t.stage==="Enviada").length;
+ const [d,set]=useState(initial),[tab,view]=useState(unseen(initial)?"Ofrecimientos":"Buscar profes"),[q,filter]=useState(""),[time,prefer]=useState(""),[saved,only]=useState(false);
  const [msg,note]=useState(""),[busy,lock]=useState(false);
  async function act(op:string,payload:Record<string,string>={}){
    if(busy)return;
    lock(true);note("");
-   try{const result=await run(d.club.id,op,payload);if(!result)throw new Error();set(result);note(op==="read"?"Actualizado":"Cambio guardado");}
+   try{const result=await run(d.club.id,op,payload);if(!result)throw new Error();set(result);
+   window.dispatchEvent(new CustomEvent("clubsmart:offers",{detail:{clubId:d.club.id,count:unseen(result)}}));
+   note(payload.stage==="Vista"?"Ofrecimiento marcado como visto":op==="read"?"Actualizado":"Cambio guardado");}
    catch{note("No se guardó el cambio. Revisá si ya existe una invitación o si cambió el estado.");}
    finally{lock(false);}
  }
@@ -50,7 +54,7 @@ export function Desk({initial,run}:{initial:Data;run:(club:string,op:string,payl
  .profes small{color:#386863;font-size:14px}.profes textarea{display:block;width:100%;margin:10px 0}
  `}</style>
  <small>{d.club.name} · Equipo docente</small><h1>Oportunidades profesionales</h1>
- <div className="line">{["Buscar profes","Ofrecimientos","Vacantes"].map(t=><button key={t} className={tab===t?"dark":""} onClick={()=>{view(t);note("");}}>{t}</button>)}
+ <div className="line">{["Buscar profes","Ofrecimientos","Vacantes"].map(t=><button key={t} className={tab===t?"dark":""} onClick={()=>{view(t);note("");if(t==="Ofrecimientos")void act("read");}}>{t} {t==="Ofrecimientos"&&<OfferBadge count={unseen(d)}/>}</button>)}
  <button onClick={()=>act("read")}>Actualizar</button></div>
  <p role="status">{busy?"Guardando…":msg}</p>
  {tab==="Buscar profes"?<>
@@ -64,10 +68,10 @@ export function Desk({initial,run}:{initial:Data;run:(club:string,op:string,payl
  <input name="reply" required maxLength={900} placeholder="Mensaje para el profe"/><button className="dark">Invitar</button></form></article>)}
  </>:tab==="Ofrecimientos"?<>
  {!d.contacts.length&&<p>Sin ofrecimientos todavía.</p>}
- {d.contacts.map(t=><article key={t.id}><small>{t.sport??"Contacto directo"} · {t.stage}</small>
+ {[...d.contacts].sort((a,b)=>Number(b.stage==="Enviada")-Number(a.stage==="Enviada")).map(t=><article key={t.id}><small>{t.sport??"Contacto directo"} · {t.stage==="Enviada"?<strong className="text-red-700">Sin ver</strong>:t.stage==="Vista"?"Visto":t.stage}</small>
  {t.cv&&<Resume cv={t.cv}/>} {t.contact&&<p>Contacto autorizado · {t.contact}</p>}
  {t.message&&<p>{t.message}</p>}{t.reply&&<p>Respuesta del club · {t.reply}</p>}
- {t.stage==="Enviada"&&<button onClick={()=>act("reply",{id:t.id,stage:"Vista"})}>Marcar vista</button>}
+ {t.stage==="Enviada"&&<button disabled={busy} onClick={()=>act("reply",{id:t.id,stage:"Vista"})}>Marcar como visto</button>}
  {["Enviada","Vista","En conversación"].includes(t.stage)&&<form onSubmit={e=>{
  e.preventDefault();const f=new FormData(e.currentTarget);void act("reply",{id:t.id,stage:String(f.get("stage")),reply:String(f.get("reply"))});}}>
  <textarea name="reply" placeholder="Respuesta" required maxLength={900} defaultValue={t.reply}/>
