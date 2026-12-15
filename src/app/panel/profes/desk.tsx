@@ -38,6 +38,8 @@ export function Desk({initial,run}:{initial:Data;run:(club:string,op:string,payl
    catch{note("No se guardó el cambio. Revisá si ya existe una invitación o si cambió el estado.");}
    finally{lock(false);}
  }
+ const active=d.contacts.filter(t=>t.stage!=="Retirada");
+ const withdrawn=d.contacts.filter(t=>t.stage==="Retirada");
  const rows=d.profiles.filter(p=>(!saved||p.saved)&&norm(p.cv.sport).includes(norm(q))).map(p=>({...p,
    fit:Number(!!time&&norm(p.cv.schedule).includes(norm(time))),
    km:distance(d.club,d.zones.find(z=>norm(z.zone)===norm(p.cv.zone)))
@@ -61,14 +63,14 @@ export function Desk({initial,run}:{initial:Data;run:(club:string,op:string,payl
  <div className="line"><input aria-label="Actividad" placeholder="Actividad, por ejemplo vóley" value={q} onChange={e=>filter(e.target.value)}/>
  <input aria-label="Horario preferido" placeholder="Priorizar horario" value={time} onChange={e=>prefer(e.target.value)}/>
  <button onClick={()=>only(!saved)}>{saved?"Ver todos":"Solo guardados"}</button></div>
- <p>{rows.length} perfiles · La distancia es aproximada y no excluye candidatos.</p>
+ <p>{rows.length===0?"No hay perfiles para mostrar.":rows.length===1?"1 perfil":rows.length+" perfiles"} {rows.length>0&&"· La distancia es aproximada y no excluye candidatos."}</p>
  {rows.map(p=><article key={p.id}><small>{Number.isFinite(p.km)?p.km.toFixed(1)+" km aprox.":"Distancia sin informar"}{p.fit?" · Horario compatible":""}</small>
  <Resume cv={p.cv}/><button onClick={()=>act(p.saved?"unsave":"save",{id:p.id})}>{p.saved?"Quitar de guardados":"Guardar perfil"}</button>
  <form className="line" onSubmit={e=>{e.preventDefault();void act("invite",{id:p.id,reply:String(new FormData(e.currentTarget).get("reply"))});}}>
  <input name="reply" required maxLength={900} placeholder="Mensaje para el profe"/><button className="dark">Invitar</button></form></article>)}
  </>:tab==="Ofrecimientos"?<>
- {!d.contacts.length&&<p>Sin ofrecimientos todavía.</p>}
- {[...d.contacts].sort((a,b)=>Number(b.stage==="Enviada")-Number(a.stage==="Enviada")).map(t=><article key={t.id}><small>{t.sport??"Contacto directo"} · {t.stage==="Enviada"?<strong className="text-red-700">Sin ver</strong>:t.stage==="Vista"?"Visto":t.stage}</small>
+ {!active.length&&<p>No hay ofrecimientos activos.</p>}
+ {[...active].sort((a,b)=>Number(b.stage==="Enviada")-Number(a.stage==="Enviada")).map(t=><article key={t.id}><small>{t.sport??"Contacto directo"} · {t.stage==="Enviada"?<strong className="text-red-700">Sin ver</strong>:t.stage==="Vista"?"Visto":t.stage}</small>
  {t.cv&&<Resume cv={t.cv}/>} {t.contact&&<p>Contacto autorizado · {t.contact}</p>}
  {t.message&&<p>{t.message}</p>}{t.reply&&<p>Respuesta del club · {t.reply}</p>}
  {t.stage==="Enviada"&&<button disabled={busy} onClick={()=>act("reply",{id:t.id,stage:"Vista"})}>Marcar como visto</button>}
@@ -76,7 +78,12 @@ export function Desk({initial,run}:{initial:Data;run:(club:string,op:string,payl
  e.preventDefault();const f=new FormData(e.currentTarget);void act("reply",{id:t.id,stage:String(f.get("stage")),reply:String(f.get("reply"))});}}>
  <textarea name="reply" placeholder="Respuesta" required maxLength={900} defaultValue={t.reply}/>
  <div className="line"><select name="stage"><option>En conversación</option><option>Aceptada</option><option>Cerrada</option></select><button className="dark">Enviar respuesta</button></div></form>}
- </article>)}</>:<>
+ </article>)}
+ {withdrawn.length>0&&<details>
+ <summary>Historial de propuestas retiradas ({withdrawn.length})</summary>
+ {withdrawn.map(t=><p key={t.id}>{t.sport??"Contacto directo"} · Retirada{t.reply?" · "+t.reply:""}</p>)}
+ </details>}
+ </>:<>
  <article><form onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);void act("post",{sport:String(f.get("sport")),schedule:String(f.get("schedule")),details:String(f.get("details"))});}}>
  <div className="line"><input name="sport" required minLength={2} maxLength={100} placeholder="Actividad"/><input name="schedule" required maxLength={200} placeholder="Días y horarios"/></div>
  <textarea name="details" required maxLength={1200} placeholder="Descripción de la vacante"/><button className="dark">Publicar vacante</button></form></article>
