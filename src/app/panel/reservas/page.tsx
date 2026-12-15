@@ -448,10 +448,7 @@ export default async function ReservationsPage({
       : getToday();
 
   const view: ViewMode =
-    parameters.vista ===
-    "semana"
-      ? "semana"
-      : "dia";
+    parameters.vista === "dia" ? "dia" : "semana";
 
   const rangeStart =
     view === "semana"
@@ -751,17 +748,6 @@ export default async function ReservationsPage({
 
           <div className="inline-flex rounded-lg border border-slate-300 bg-slate-50 p-1">
             <Link
-              href={`/panel/reservas?fecha=${selectedDate}&vista=dia`}
-              className={
-                view === "dia"
-                  ? "rounded-md bg-white px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm"
-                  : "rounded-md px-4 py-2 text-sm font-semibold text-slate-600"
-              }
-            >
-              Día
-            </Link>
-
-            <Link
               href={`/panel/reservas?fecha=${selectedDate}&vista=semana`}
               className={
                 view === "semana"
@@ -770,6 +756,17 @@ export default async function ReservationsPage({
               }
             >
               Semana
+            </Link>
+
+            <Link
+              href={`/panel/reservas?fecha=${selectedDate}&vista=dia`}
+              className={
+                view === "dia"
+                  ? "rounded-md bg-white px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm"
+                  : "rounded-md px-4 py-2 text-sm font-semibold text-slate-600"
+              }
+            >
+              Día
             </Link>
           </div>
         </div>
