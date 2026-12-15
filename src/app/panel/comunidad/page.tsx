@@ -39,12 +39,13 @@ export default async function CommunityPage({searchParams}:{searchParams:Promise
   const db=createAdminClient();
   const [audience,posts]=await Promise.all([
     db.from("community_follows").select("club_id",{count:"exact",head:true}).eq("club_id",ctx.clubId),
-    db.from("community_posts").select("id,title,body,published_at").eq("club_id",ctx.clubId)
+    db.from("community_posts").select("id,title,body,published_at,banco:community_marks(count),leidos:community_marks(count),guardados:community_marks(count)")
+      .eq("banco.kind","like").eq("leidos.kind","read").eq("guardados.kind","save").eq("club_id",ctx.clubId)
       .is("withdrawn_at",null).order("published_at",{ascending:false})
   ]);
   if(audience.error||posts.error) return <p role="alert">No se pudo cargar la comunidad.</p>;
   return <main className="mx-auto max-w-3xl space-y-5">
-    <p>{ctx.clubName} · {audience.count} seguidores</p>
+    <p>{ctx.clubName} · {audience.count===1?"1 persona se sumó":`${audience.count??0} personas se sumaron`} a tu comunidad</p>
     <h1 className="text-3xl font-bold">Comunidad</h1>
     <p>Las novedades son públicas en la app. Usá Notificaciones para avisos privados.</p>
     {(await searchParams).error&&<p role="alert">No se guardó el cambio. Revisá el contenido y que la sede esté publicada.</p>}
@@ -59,6 +60,11 @@ export default async function CommunityPage({searchParams}:{searchParams:Promise
     {posts.data?.map(p=><article key={p.id} className="space-y-3 rounded-2xl border bg-white p-5 break-words">
       <small>{new Date(p.published_at).toLocaleString("es-AR",{timeZone:"America/Argentina/Buenos_Aires"})}</small>
       <h3 className="font-bold">{p.title}</h3><p className="whitespace-pre-wrap">{p.body}</p>
+      <ul aria-label="Interacciones de la publicación" className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 text-sm font-medium text-slate-700">
+        <li className="rounded-full bg-teal-50 px-3 py-1.5 font-bold text-teal-900"><span aria-hidden="true">✊</span> Banco · {p.banco?.[0]?.count??0}</li>
+        <li className="rounded-full bg-slate-50 px-3 py-1.5">Marcados como leídos · {p.leidos?.[0]?.count??0}</li>
+        <li className="rounded-full bg-slate-50 px-3 py-1.5">Guardados · {p.guardados?.[0]?.count??0}</li>
+      </ul>
       {canManageNotifications(ctx.role)&&<form action={change}>
         <input type="hidden" name="club" value={ctx.clubId}/>
         <button name="withdraw" value={p.id} className="font-semibold text-red-700">Retirar publicación</button>
