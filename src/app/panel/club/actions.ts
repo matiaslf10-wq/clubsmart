@@ -1,5 +1,8 @@
 "use server";
+import { coordinates, geoEnabled } from "@/lib/geo";
 
+import { profilesEnabled } from "@/lib/establishment-server";
+import { isProfile } from "@/lib/establishments";
 import { revalidatePath } from "next/cache";
 
 import { requireCapability } from "@/lib/capabilities/require-capability";
@@ -107,6 +110,12 @@ export async function updateClub(
     };
   }
 
+  const point = geoEnabled ? coordinates(formData) : {};
+  if (!point) return { error: "Revisá la latitud y longitud o dejá ambas en blanco.", success: null };
+  const type = profilesEnabled ? formData.get("establishment_type") : "club";
+  if (!isProfile(type)) {
+    return { error: "Elegí un tipo de establecimiento válido.", success: null };
+  }
   const name = readText(formData, "name");
 
   const shortDescription = readText(
@@ -217,6 +226,8 @@ export async function updateClub(
     .from("clubs")
     .update({
       name,
+      ...point,
+      ...(profilesEnabled ? { establishment_type: type } : {}),
       short_description:
         shortDescription || null,
       description: description || null,
@@ -242,7 +253,7 @@ export async function updateClub(
     .eq(
       "organization_id",
       context.organizationId,
-    );
+    ).select("id").single();
 
   if (error) {
     console.error(
@@ -265,6 +276,6 @@ export async function updateClub(
   return {
     error: null,
     success:
-      "Los datos del club se actualizaron correctamente.",
+      "Los datos del establecimiento se actualizaron correctamente.",
   };
 }

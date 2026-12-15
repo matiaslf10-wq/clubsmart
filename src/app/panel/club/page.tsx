@@ -1,3 +1,5 @@
+import { geoEnabled } from "@/lib/geo";
+import { profilesEnabled, profileFor } from "@/lib/establishment-server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -70,6 +72,11 @@ export default async function ClubSettingsPage() {
     );
   }
 
+  const location = geoEnabled ? await supabase.from("clubs")
+    .select("latitude,longitude").eq("id", context.clubId)
+    .eq("organization_id", context.organizationId).single() : null;
+  if (location?.error) throw new Error("No se pudo leer la ubicación.");
+
   const saveLogo = updateClubImage.bind(
     null,
     "logo",
@@ -99,7 +106,7 @@ export default async function ClubSettingsPage() {
           </p>
 
           <h1 className="mt-3 text-3xl font-bold text-slate-900">
-            Datos del club
+            Datos del establecimiento
           </h1>
 
           <p className="mt-3 max-w-2xl text-slate-600">
@@ -233,6 +240,8 @@ export default async function ClubSettingsPage() {
       <div className="mt-8">
         <ClubForm
           club={{
+            establishmentType: profilesEnabled ? await profileFor(context.clubId) : undefined,
+            location: location?.data,
             name: club.name,
             shortDescription:
               club.short_description ?? "",

@@ -1,3 +1,4 @@
+import { canManageReservations } from "@/lib/auth/permissions";
 import BrandWordmark from "@/components/BrandWordmark";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -114,7 +115,6 @@ export default async function PanelLayout({
             </Link>
 
             <nav className="flex flex-wrap items-center gap-1">
-              {process.env.CLUBSMART_INTERNAL_PANEL_ENABLED==="true" && ["owner","admin"].includes(context.role) && <Link href="/panel/avisos" className="text-sm font-medium">Avisos ClubSmart</Link>}
               <Link
                 href="/panel"
                 className="text-sm font-medium text-slate-600 transition hover:text-blue-700"
@@ -140,6 +140,9 @@ export default async function PanelLayout({
                 </Link>
               ) : null}
 
+              {process.env.CLUBSMART_INTERNAL_PANEL_ENABLED==="true" && ["owner","admin"].includes(context.role) && <Link href="/panel/avisos" className="text-sm font-medium text-slate-600">Avisos ClubSmart</Link>}
+              {context.commercialAccessEnabled && ["owner","admin"].includes(context.role) && <Link href="/panel/profes" className="text-sm font-medium text-slate-600">Profes</Link>}
+              {showReservations && canManageReservations(context.role) && <Link href="/panel/ofertas" className="text-sm font-medium text-slate-600">Ofertas</Link>}
               {showReservations ? <PendingReservationsLink /> : null}
 
               {showMembers ? (
@@ -169,6 +172,7 @@ export default async function PanelLayout({
                 </Link>
               ) : null}
 
+              {showNotifications && <Link href="/panel/comunidad" className="text-sm font-medium text-slate-600 hover:text-blue-700">Comunidad</Link>}
               {showNotifications ? (
                 <Link
                   href="/panel/notificaciones"
@@ -210,7 +214,7 @@ export default async function PanelLayout({
                   href="/panel/club"
                   className="text-sm font-medium text-slate-600 transition hover:text-blue-700"
                 >
-                  Datos del club
+                  Establecimiento
                 </Link>
               ) : null}
 

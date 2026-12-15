@@ -1,5 +1,7 @@
 "use client";
 
+import { EstablishmentPicker } from "@/components/EstablishmentPicker";
+import type { ProfileKey } from "@/lib/establishments";
 import { useActionState } from "react";
 
 import {
@@ -9,6 +11,8 @@ import {
 
 type ClubFormProps = {
   club: {
+    location?: { latitude: number | null; longitude: number | null };
+    establishmentType?: ProfileKey;
     name: string;
     shortDescription: string;
     description: string;
@@ -55,16 +59,17 @@ export function ClubForm({
 
         <p className="mt-2 text-sm text-slate-500">
           Estos datos aparecerán en la página
-          pública del club.
+          pública del establecimiento.
         </p>
 
+        {club.establishmentType && <EstablishmentPicker initial={club.establishmentType} />}
         <div className="mt-6 grid gap-6">
           <div>
             <label
               htmlFor="name"
               className="text-sm font-medium text-slate-700"
             >
-              Nombre del club *
+              Nombre del establecimiento *
             </label>
 
             <input
@@ -93,7 +98,7 @@ export function ClubForm({
                 club.shortDescription
               }
               className={inputClassName}
-              placeholder="Una breve presentación del club"
+              placeholder="Una breve presentación del establecimiento"
             />
 
             <p className="mt-2 text-sm text-slate-500">
@@ -116,7 +121,7 @@ export function ClubForm({
               rows={7}
               defaultValue={club.description}
               className={inputClassName}
-              placeholder="Historia, objetivos, servicios y características del club"
+              placeholder="Historia, objetivos, servicios y características del establecimiento"
             />
           </div>
         </div>
@@ -194,13 +199,13 @@ export function ClubForm({
 
 
             <section className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-        <h2 className="text-xl font-semibold text-slate-900">
+        <h2 id="transferencias" className="text-xl font-semibold text-slate-900">
           Cobros por transferencia
         </h2>
 
         <p className="mt-2 text-sm leading-6 text-slate-500">
-          Configur? la cuenta donde el club recibe transferencias.
-          Estos datos se mostrar?n al socio al pagar una cuota.
+          Configurá la cuenta donde recibís transferencias.
+          La app muestra estos datos para transferir desde Mercado Pago o un banco al pagar cuotas y reservas.
         </p>
 
         <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -251,7 +256,7 @@ export function ClubForm({
               name="transfer_holder"
               defaultValue={club.transferHolder}
               className={inputClassName}
-              placeholder="Club Social y Deportivo..."
+              placeholder="Nombre del titular..."
             />
           </div>
         </div>
@@ -280,7 +285,20 @@ export function ClubForm({
             />
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          {club.location && (
+            <fieldset className="rounded-xl bg-blue-50 p-4">
+              <legend className="font-semibold">Ubicación pública</legend>
+              <p className="text-sm">Usá las coordenadas de la entrada del establecimiento. Se mostrarán en el buscador. Si no las cargás, tu espacio aparecerá sin distancia.</p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {(["latitude", "longitude"] as const).map(key => (
+                  <label key={key}>{key === "latitude" ? "Latitud" : "Longitud"}
+                    <input name={key} defaultValue={club.location?.[key] ?? ""} className="input" placeholder={key === "latitude" ? "-34.621" : "-58.372"} />
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+                  <div className="grid gap-6 md:grid-cols-2">
             <div>
               <label
                 htmlFor="city"
@@ -450,7 +468,7 @@ export function ClubForm({
         >
           {pending
             ? "Guardando..."
-            : "Guardar datos del club"}
+            : "Guardar datos del establecimiento"}
         </button>
       </div>
     </form>
