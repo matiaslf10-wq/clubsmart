@@ -1,5 +1,6 @@
 "use server";
 
+import { redirectInternalStaff } from "@/lib/auth/internal-redirect";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -81,6 +82,7 @@ export async function createInitialClub(
     );
   }
 
+  await redirectInternalStaff(userData.user.id);
   const pilotAccess =
     userData.user.app_metadata
       ?.clubsmart_pilot_access === true;

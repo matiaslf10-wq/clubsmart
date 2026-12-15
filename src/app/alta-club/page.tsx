@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { redirectInternalStaff } from "@/lib/auth/internal-redirect";
 import type {
   Metadata,
 } from "next";
@@ -98,6 +100,7 @@ export default async function CreateClubPage({
     );
   }
 
+  await redirectInternalStaff(userData.user.id);
   return (
     <main className="grid min-h-screen bg-slate-50 lg:grid-cols-2">
       <section className="flex items-center justify-center px-6 py-12">
@@ -110,9 +113,14 @@ export default async function CreateClubPage({
           </Link>
 
           <div className="mt-10">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-xl font-bold text-white">
-              C
-            </div>
+            <Image
+              src="/logorendersmartok.png"
+              alt="RenderSmart"
+              width={1024}
+              height={1024}
+              className="h-24 w-24 object-contain sm:h-28 sm:w-28"
+              priority
+            />
 
             <p className="mt-6 text-sm font-semibold uppercase tracking-[0.18em] text-blue-700">
               Cuenta verificada

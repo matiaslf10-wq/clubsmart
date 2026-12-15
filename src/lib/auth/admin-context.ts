@@ -1,3 +1,4 @@
+import { redirectInternalStaff } from "@/lib/auth/internal-redirect";
 import { redirect } from "next/navigation";
 
 import {
@@ -122,6 +123,7 @@ export async function getAdminContext(): Promise<AdminContext> {
   }
 
   if (!membership) {
+    await redirectInternalStaff(userId);
     redirect("/alta-club");
   }
 
