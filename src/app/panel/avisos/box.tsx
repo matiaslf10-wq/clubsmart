@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 type BoxData = {
   prefs: { promos: boolean } | null;
@@ -17,6 +18,7 @@ export default function Box({
   initial: BoxData;
   run: (op: string, s: object) => Promise<BoxData>;
 }) {
+  const router = useRouter();
   const [data, set] = useState(initial),
     [busy, wait] = useState(false),
     [error, note] = useState("");
@@ -25,6 +27,7 @@ export default function Box({
     note("");
     try {
       set(await run(op, s));
+      router.refresh();
     } catch {
       note("No se actualizó la bandeja.");
     } finally {

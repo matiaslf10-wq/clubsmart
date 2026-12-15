@@ -1,3 +1,4 @@
+import { UnreadNoticesLink } from "./avisos/unread-link";
 import { canManageReservations } from "@/lib/auth/permissions";
 import BrandWordmark from "@/components/BrandWordmark";
 import Link from "next/link";
@@ -140,7 +141,7 @@ export default async function PanelLayout({
                 </Link>
               ) : null}
 
-              {process.env.CLUBSMART_INTERNAL_PANEL_ENABLED==="true" && ["owner","admin"].includes(context.role) && <Link href="/panel/avisos" className="text-sm font-medium text-slate-600">Avisos ClubSmart</Link>}
+              {process.env.CLUBSMART_INTERNAL_PANEL_ENABLED==="true" && ["owner","admin"].includes(context.role) && <UnreadNoticesLink clubId={context.clubId} />}
               {context.commercialAccessEnabled && ["owner","admin"].includes(context.role) && <Link href="/panel/profes" className="text-sm font-medium text-slate-600">Profes</Link>}
               {showReservations && canManageReservations(context.role) && <Link href="/panel/ofertas" className="text-sm font-medium text-slate-600">Ofertas</Link>}
               {showReservations ? <PendingReservationsLink /> : null}
