@@ -29,10 +29,12 @@ export function Desk({initial,run}:{initial:Data;run:(club:string,op:string,payl
  const unseen=(data:Data)=>data.contacts.filter(t=>t.stage==="Enviada").length;
  const [d,set]=useState(initial),[tab,view]=useState(unseen(initial)?"Ofrecimientos":"Buscar profes"),[q,filter]=useState(""),[time,prefer]=useState(""),[saved,only]=useState(false);
  const [msg,note]=useState(""),[busy,lock]=useState(false);
- async function act(op:string,payload:Record<string,string>={}){
+ async function act(op:string,payload:Record<string,string>={},form?:HTMLFormElement){
    if(busy)return;
    lock(true);note("");
-   try{const result=await run(d.club.id,op,payload);if(!result)throw new Error();set(result);
+   try{const result=await run(d.club.id,op,payload);if(!result)throw new Error();
+   form?.reset();
+   set(result);
    window.dispatchEvent(new CustomEvent("clubsmart:offers",{detail:{clubId:d.club.id,count:unseen(result)}}));
    note(payload.stage==="Vista"?"Ofrecimiento marcado como visto":op==="read"?"Actualizado":"Cambio guardado");}
    catch{note("No se guardó el cambio. Revisá si ya existe una invitación o si cambió el estado.");}
@@ -66,8 +68,8 @@ export function Desk({initial,run}:{initial:Data;run:(club:string,op:string,payl
  <p>{rows.length===0?"No hay perfiles para mostrar.":rows.length===1?"1 perfil":rows.length+" perfiles"} {rows.length>0&&"· La distancia es aproximada y no excluye candidatos."}</p>
  {rows.map(p=><article key={p.id}><small>{Number.isFinite(p.km)?p.km.toFixed(1)+" km aprox.":"Distancia sin informar"}{p.fit?" · Horario compatible":""}</small>
  <Resume cv={p.cv}/><button onClick={()=>act(p.saved?"unsave":"save",{id:p.id})}>{p.saved?"Quitar de guardados":"Guardar perfil"}</button>
- <form className="line" onSubmit={e=>{e.preventDefault();void act("invite",{id:p.id,reply:String(new FormData(e.currentTarget).get("reply"))});}}>
- <input name="reply" required maxLength={900} placeholder="Mensaje para el profe"/><button className="dark">Invitar</button></form></article>)}
+ <form className="line" onSubmit={e=>{e.preventDefault();void act("invite",{id:p.id,reply:String(new FormData(e.currentTarget).get("reply"))},e.currentTarget);}}>
+ <input readOnly={busy} name="reply" required maxLength={900} placeholder="Mensaje para el profe"/><button disabled={busy} className="dark">Invitar</button></form></article>)}
  </>:tab==="Ofrecimientos"?<>
  {!active.length&&<p>No hay ofrecimientos activos.</p>}
  {[...active].sort((a,b)=>Number(b.stage==="Enviada")-Number(a.stage==="Enviada")).map(t=><article key={t.id}><small>{t.sport??"Contacto directo"} · {t.stage==="Enviada"?<strong className="text-red-700">Sin ver</strong>:t.stage==="Vista"?"Visto":t.stage}</small>
@@ -75,9 +77,9 @@ export function Desk({initial,run}:{initial:Data;run:(club:string,op:string,payl
  {t.message&&<p>{t.message}</p>}{t.reply&&<p>Respuesta del club · {t.reply}</p>}
  {t.stage==="Enviada"&&<button disabled={busy} onClick={()=>act("reply",{id:t.id,stage:"Vista"})}>Marcar como visto</button>}
  {["Enviada","Vista","En conversación"].includes(t.stage)&&<form onSubmit={e=>{
- e.preventDefault();const f=new FormData(e.currentTarget);void act("reply",{id:t.id,stage:String(f.get("stage")),reply:String(f.get("reply"))});}}>
- <textarea name="reply" placeholder="Respuesta" required maxLength={900} defaultValue={t.reply}/>
- <div className="line"><select name="stage"><option>En conversación</option><option>Aceptada</option><option>Cerrada</option></select><button className="dark">Enviar respuesta</button></div></form>}
+ e.preventDefault();const f=new FormData(e.currentTarget);void act("reply",{id:t.id,stage:String(f.get("stage")),reply:String(f.get("reply"))},e.currentTarget);}}>
+ <textarea name="reply" placeholder="Respuesta" required maxLength={900} readOnly={busy}/>
+ <div className="line"><select disabled={busy} name="stage"><option>En conversación</option><option>Aceptada</option><option>Cerrada</option></select><button disabled={busy} className="dark">Enviar respuesta</button></div></form>}
  </article>)}
  {withdrawn.length>0&&<details>
  <summary>Historial de propuestas retiradas ({withdrawn.length})</summary>
