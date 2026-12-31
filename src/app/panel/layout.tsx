@@ -17,7 +17,6 @@ import {
     canViewPayments,
 } from "@/lib/auth/permissions";
 import { hasCapability } from "@/lib/capabilities/has-capability";
-import { PLAN_LABELS } from "@/lib/plans/features";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -107,10 +106,6 @@ export default async function PanelLayout({
                 <p className="font-bold text-white">
                   <BrandWordmark />
                 </p>
-
-                <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
-                  {PLAN_LABELS[context.planCode]}
-                </span>
               </div>
 
               <p className="mt-1 text-xs text-slate-300">{context.clubName}</p>
@@ -228,13 +223,6 @@ export default async function PanelLayout({
                   Exportaciones
                 </Link>
               ) : null}
-
-              <Link
-                href="/panel/plan"
-                className="text-sm font-medium text-slate-600 transition hover:text-blue-700"
-              >
-                Mi plan
-              </Link>
 
               {showPublicPage ? (
                 <Link
