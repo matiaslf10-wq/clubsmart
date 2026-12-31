@@ -83,10 +83,6 @@ export async function createInitialClub(
   }
 
   await redirectInternalStaff(userData.user.id);
-  const pilotAccess =
-    userData.user.app_metadata
-      ?.clubsmart_pilot_access === true;
-
   const slugBase =
     slugify(
       clubName,
@@ -128,48 +124,30 @@ export async function createInitialClub(
     );
   }
 
-  if (pilotAccess) {
-    const createdClub =
-      Array.isArray(createdClubs)
-        ? createdClubs[0]
-        : null;
+  // The RPC returns the newly created organization, never an ID from the form.
+  // Keep legacy plan_code for the existing capabilities contract; it is not a paid plan.
+  const createdClub = Array.isArray(createdClubs) ? createdClubs[0] : null;
+  const organizationId = createdClub && typeof createdClub.organization_id === "string"
+    ? createdClub.organization_id
+    : null;
 
-    const organizationId =
-      createdClub &&
-      typeof createdClub.organization_id ===
-        "string"
-        ? createdClub.organization_id
-        : null;
+  if (!organizationId) {
+    console.error("El alta no devolvió una organización válida.");
+    redirect("/activacion");
+  }
 
-    if (!organizationId) {
-      console.error(
-        "El alta piloto no devolvió una organización válida.",
-      );
+  const admin = createAdminClient();
+  const { error: activationError, data: activatedOrganization } = await admin
+    .from("organizations")
+    .update({ service_status: "active", plan_code: "pro" })
+    .eq("id", organizationId)
+    .neq("service_status", "suspended")
+    .select("id")
+    .single();
 
-      redirect("/activacion");
-    }
-
-    const admin =
-      createAdminClient();
-
-    const {
-      error: activationError,
-    } =
-      await admin
-        .from("organizations")
-        .update({
-          service_status: "active",
-        })
-        .eq("id", organizationId);
-
-    if (activationError) {
-      console.error(
-        "No fue posible activar automáticamente el club piloto:",
-        activationError,
-      );
-
-      redirect("/activacion");
-    }
+  if (activationError || !activatedOrganization) {
+    console.error("No fue posible habilitar automáticamente el club:", activationError);
+    redirect("/activacion");
   }
 
   revalidatePath(

@@ -209,20 +209,11 @@ export default async function ActivationPage() {
             ) : (
               <>
                 <p className="leading-7 text-slate-700">
-                  La cuenta y el club se
-                  crearon correctamente.
-                  Falta únicamente que
-                  confirmemos la
-                  habilitación del servicio.
+                  Tu cuenta y tu club se crearon correctamente, pero todavía no pudimos habilitar el acceso al panel.
                 </p>
 
                 <p className="mt-4 leading-7 text-slate-700">
-                  Una vez confirmado el
-                  pago de ClubSmart,
-                  habilitaremos el panel
-                  completo. No necesitás
-                  volver a registrarte ni
-                  crear nuevamente el club.
+                  ClubSmart es gratuito. No necesitás realizar ningún pago, volver a registrarte ni crear el club nuevamente.
                 </p>
 
                 <div className="mt-7 rounded-2xl bg-blue-50 p-5">
@@ -235,10 +226,8 @@ export default async function ActivationPage() {
                   </div>
 
                   <p className="mt-3 text-sm leading-6 text-slate-600">
-                    Cuando confirmemos el
-                    pago, simplemente
-                    recargá esta página o
-                    volvé a iniciar sesión.
+                    Si el problema continúa, escribinos a{" "}
+                    <a href="mailto:clubsmartapp@gmail.com" className="font-semibold text-blue-700">clubsmartapp@gmail.com</a>.
                   </p>
                 </div>
               </>
