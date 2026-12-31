@@ -37,49 +37,6 @@ const features = [
   },
 ];
 
-const plans = [
-  {
-    name: "Esencial",
-    description:
-      "Para clubes que necesitan presencia digital y organizar sus actividades.",
-    features: [
-      "Página pública configurable",
-      "Publicación de actividades",
-      "Días, horarios y responsables",
-      "Fotos e información institucional",
-      "Consultas por WhatsApp",
-      "Carga manual de pagos",
-    ],
-  },
-  {
-    name: "Pro",
-    description:
-      "Para clubes que además necesitan administrar reservas, participantes y cobranzas.",
-    featured: true,
-    features: [
-      "Todo lo incluido en Esencial",
-      "Reservas de canchas y espacios",
-      "Cronograma de disponibilidad",
-      "Señas y confirmaciones",
-      "Registro de participantes",
-      "Seguimiento de pagos",
-    ],
-  },
-  {
-    name: "Intelligence",
-    description:
-      "Para organizaciones que requieren gestión societaria y análisis avanzado.",
-    features: [
-      "Todo lo incluido en Pro",
-      "Padrón de socios",
-      "Cuota social",
-      "Morosidad y cobranzas",
-      "Indicadores avanzados",
-      "Proyecciones y alertas",
-    ],
-  },
-];
-
 const integrations = [
   {
     name: "TiendaSmart",
@@ -121,10 +78,6 @@ export default function HomePage() {
               Funcionalidades
             </a>
 
-            <a href="#planes" className="hover:text-blue-700">
-              Planes
-            </a>
-
             <a href="#integraciones" className="hover:text-blue-700">
               Integraciones
             </a>
@@ -146,7 +99,7 @@ export default function HomePage() {
   href="/registro"
   className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-50"
 >
-  Crear cuenta
+  Crear cuenta gratis
 </Link>
 
             <Link
@@ -342,87 +295,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="planes" className="py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-wider text-blue-700">
-              Planes
-            </p>
-
-            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
-              ClubSmart crece con cada institución
-            </h2>
-
-            <p className="mt-5 text-lg leading-8 text-slate-600">
-              Cada club puede comenzar con una página institucional y
-              sumar gestión operativa, cobranzas y análisis cuando lo
-              necesite.
-            </p>
-          </div>
-
-          <div className="mt-14 grid gap-7 lg:grid-cols-3">
-            {plans.map((plan) => (
-              <article
-                key={plan.name}
-                className={`relative rounded-3xl border p-8 ${
-                  plan.featured
-                    ? "border-blue-600 bg-slate-950 text-white shadow-xl"
-                    : "border-slate-200 bg-white text-slate-900 shadow-sm"
-                }`}
-              >
-                {plan.featured ? (
-                  <span className="absolute right-6 top-6 rounded-full bg-blue-500 px-3 py-1 text-xs font-semibold text-white">
-                    Recomendado
-                  </span>
-                ) : null}
-
-                <h3 className="text-2xl font-bold">{plan.name}</h3>
-
-                <p
-                  className={`mt-4 leading-7 ${
-                    plan.featured ? "text-slate-300" : "text-slate-600"
-                  }`}
-                >
-                  {plan.description}
-                </p>
-
-                <ul className="mt-8 space-y-4">
-                  {plan.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className={`flex gap-3 text-sm ${
-                        plan.featured
-                          ? "text-slate-200"
-                          : "text-slate-700"
-                      }`}
-                    >
-                      <span
-                        className={
-                          plan.featured
-                            ? "text-blue-300"
-                            : "text-blue-600"
-                        }
-                      >
-                        ✓
-                      </span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-
-                <a
-                  href="#contacto"
-                  className={`mt-9 inline-flex w-full justify-center rounded-lg px-5 py-3 font-semibold transition ${
-                    plan.featured
-                      ? "bg-white text-slate-900 hover:bg-slate-100"
-                      : "bg-slate-900 text-white hover:bg-slate-700"
-                  }`}
-                >
-                  Consultar
-                </a>
-              </article>
-            ))}
-          </div>
+      <section className="border-b border-slate-200 bg-white py-16">
+        <div className="mx-auto max-w-3xl px-6 text-center">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-950">ClubSmart es gratis</h2>
+          <p className="mt-4 text-lg leading-8 text-slate-600">
+            Administrá tu club sin costos de alta ni suscripciones.
+          </p>
+          <Link href="/registro" className="mt-6 inline-flex rounded-xl bg-blue-700 px-6 py-3 font-semibold text-white transition hover:bg-blue-800">Crear cuenta gratis</Link>
         </div>
       </section>
 
@@ -436,9 +315,6 @@ export default function HomePage() {
           <div className="flex flex-wrap gap-5">
             <a href="#funcionalidades" className="hover:text-slate-900">
               Funcionalidades
-            </a>
-            <a href="#planes" className="hover:text-slate-900">
-              Planes
             </a>
             <a href="#integraciones" className="hover:text-slate-900">
               Integraciones
