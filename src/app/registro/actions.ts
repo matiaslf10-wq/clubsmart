@@ -2,12 +2,7 @@
 
 import { redirect } from "next/navigation";
 
-import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
-
-type SignupPlan =
-  | "essential"
-  | "pro";
 
 function readText(
   formData: FormData,
@@ -19,28 +14,6 @@ function readText(
   return typeof value === "string"
     ? value.trim()
     : "";
-}
-
-function isSignupPlan(
-  value: string,
-): value is SignupPlan {
-  return (
-    value === "essential" ||
-    value === "pro"
-  );
-}
-
-function hasValidPilotAccessCode(
-  value: string,
-) {
-  const configuredCode =
-    process.env.CLUBSMART_PILOT_ACCESS_CODE?.trim();
-
-  return Boolean(
-    value &&
-      configuredCode &&
-      value === configuredCode,
-  );
 }
 
 function getSiteUrl() {
@@ -95,35 +68,6 @@ export async function registerClubOwner(
       "password_confirmation",
     );
 
-  const plan =
-    readText(
-      formData,
-      "plan_code",
-    );
-
-  const pilotAccessCode =
-    readText(
-      formData,
-      "pilot_access_code",
-    );
-
-  const requestedPilotAccess =
-    pilotAccessCode.length > 0;
-
-  const pilotAccess =
-    hasValidPilotAccessCode(
-      pilotAccessCode,
-    );
-
-  if (
-    requestedPilotAccess &&
-    !pilotAccess
-  ) {
-    redirectWithError(
-      "El código de acceso piloto no es válido.",
-    );
-  }
-
   if (
     !email ||
     !email.includes("@")
@@ -150,14 +94,6 @@ export async function registerClubOwner(
     );
   }
 
-  if (
-    !isSignupPlan(plan)
-  ) {
-    redirectWithError(
-      "Seleccioná un plan válido.",
-    );
-  }
-
   const supabase =
     await createClient();
 
@@ -175,10 +111,6 @@ export async function registerClubOwner(
       options: {
         emailRedirectTo:
           `${siteUrl}/auth/callback?next=/alta-club`,
-
-        data: {
-          plan_code: plan,
-        },
       },
     });
 
@@ -193,48 +125,6 @@ export async function registerClubOwner(
     );
   }
 
-  if (pilotAccess) {
-    if (
-      !data.user ||
-      data.user.identities?.length === 0
-    ) {
-      redirectWithError(
-        "No fue posible crear la cuenta piloto. Probá con otro correo o iniciá sesión si ya tenés una cuenta.",
-      );
-    }
-
-    const admin =
-      createAdminClient();
-
-    const {
-      error: pilotMetadataError,
-    } =
-      await admin.auth.admin.updateUserById(
-        data.user.id,
-        {
-          app_metadata: {
-            ...data.user.app_metadata,
-            clubsmart_pilot_access: true,
-          },
-        },
-      );
-
-    if (pilotMetadataError) {
-      console.error(
-        "No fue posible habilitar el acceso piloto:",
-        pilotMetadataError,
-      );
-
-      await admin.auth.admin.deleteUser(
-        data.user.id,
-      );
-
-      redirectWithError(
-        "No fue posible habilitar el acceso piloto. Intentá nuevamente.",
-      );
-    }
-  }
-
   /*
    * Si Supabase devuelve sesión
    * inmediatamente, por ejemplo
@@ -246,7 +136,5 @@ export async function registerClubOwner(
     redirect("/alta-club");
   }
 
-  redirect(
-    `/registro?sent=1&plan=${plan}${pilotAccess ? "&pilot=1" : ""}`,
-  );
+  redirect("/registro?sent=1");
 }
